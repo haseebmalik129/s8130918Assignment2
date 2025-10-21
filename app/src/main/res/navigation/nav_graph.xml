@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/s8130918LoginFragment">
+
+    <!-- Login Screen -->
+    <fragment
+        android:id="@+id/s8130918LoginFragment"
+        android:name="com.example.a8130918_assignment2.s8130918LoginFragment"
+        android:label="Login"
+        tools:layout="@layout/fragment_s8130918_login">
+        <action
+            android:id="@+id/action_login_to_dashboard"
+            app:destination="@id/s8130918DashboardFragment"
+            app:popUpToInclusive="true"
+            app:popUpTo="@id/s8130918LoginFragment" />
+    </fragment>
+
+    <!-- Dashboard Screen -->
+    <fragment
+        android:id="@+id/s8130918DashboardFragment"
+        android:name="com.example.a8130918_assignment2.ui.s8130918DashboardFragment"
+        android:label="Dashboard"
+        tools:layout="@layout/fragment_s8130918_dashboard">
+        <action
+            android:id="@+id/action_dashboard_to_details"
+            app:destination="@id/s8130918DetailsFragment" />
+    </fragment>
+
+    <!-- Details Screen -->
+    <fragment
+        android:id="@+id/s8130918DetailsFragment"
+        android:name="com.example.a8130918_assignment2.ui.s8130918DetailsFragment"
+        android:label="Details"
+        tools:layout="@layout/fragment_s8130918_details">
+        <argument
+            android:name="entity"
+            app:argType="com.example.a8130918_assignment2.model.DashboardEntity"
+            app:nullable="true" />
+    </fragment>
+
+</navigation>
